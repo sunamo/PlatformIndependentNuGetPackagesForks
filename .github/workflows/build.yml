@@ -21,7 +21,7 @@ jobs:
       - name: Build every package
         shell: pwsh
         run: |
-          Get-ChildItem -Recurse -Filter *.csproj | Where-Object { $_.FullName -notmatch '\(bin|obj|Runner[^\]*)\' -and $_.Name -notmatch '^Runner' } | ForEach-Object {
+          Get-ChildItem -Recurse -Filter *.csproj | Where-Object { $_.FullName -notmatch '[\\/](bin|obj|Runner[^\\/]*)[\\/]' -and $_.Name -notmatch '^Runner' } | ForEach-Object {
             dotnet build $_.FullName -c Release -p:TreatWarningsAsErrors=false
             if ($LASTEXITCODE -ne 0) { exit 1 }
           }
